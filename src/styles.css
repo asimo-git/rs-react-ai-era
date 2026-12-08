@@ -1,0 +1,111 @@
+:root {
+  --bg: #d8d2cf;
+  --surface: #ffffff;
+  --text: #2e3604;
+  --accent: #4e5e07;
+  --accent-hover: #e19d29;
+  --border: #8d8179;
+  --danger: #b3261e;
+
+  --radius: 8px;
+  --gap: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app-container {
+  width: min(100%, 960px);
+  padding: clamp(12px, 2vw, 32px) clamp(16px, 4vw, 38px);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+}
+
+input,
+select,
+button {
+  font: inherit;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+input,
+select {
+  color: var(--text);
+  background: var(--surface);
+}
+
+input::placeholder {
+  color: var(--text);
+  opacity: 0.65;
+}
+
+button {
+  cursor: pointer;
+  color: var(--surface);
+  background: var(--accent);
+  border-color: var(--accent);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 1px solid var(--text);
+}
+
+.flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.flex-row > input {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.card {
+  padding: clamp(12px, 2vw, 24px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.error {
+  color: var(--danger);
+}
+
+@media (hover: hover) {
+  button:hover:not(:disabled) {
+    color: var(--text);
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+}
