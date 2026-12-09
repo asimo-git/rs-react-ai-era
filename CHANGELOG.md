@@ -48,3 +48,72 @@
   the saved locations; the student plans to change `weather.tempC` in `SavedLocation` — to be
   reconciled with the fixed shape in TASK.md; tests (deferred).
 - **Skills used:** /explain, /review
+
+## 2026-12-09 — Current weather display and SavedLocations design
+
+- **Did:** Finished the current-weather flow: `WeatherCard` renders a discriminated union
+  (`idle | loading | success | error`); `SearchBar` receives `isLoading` instead of the whole status;
+  `SavedLocation` got `units: Units` back; `tempC` was replaced by `WeatherData` with the display units.
+  The course curator confirmed that the `SavedLocation` interface was an example and may be changed.
+- **Options considered:** useState vs useReducer for the saved collection; where per-item requests
+  live (one effect in the list vs an effect in every item); where persistence lives (inline vs a
+  custom hook); buttons passed to `WeatherCard` as children vs hard-coded.
+- **Decision & justification:**
+  - `useReducer` for the saved locations: it groups the different actions on one collection.
+  - The reducer is the source of truth; localStorage is read only on page load and written on every change.
+  - A separate custom hook for localStorage.
+  - Each item in `SavedLocations` fetches inside its own `useEffect`, so items stay independent.
+  - Action buttons are passed to `WeatherCard` as children.
+- **Concepts explained:** Per-item lifecycle state; abort vs real errors; open questions on effect
+  dependencies, persisted `loading` status and relation between hook and reducer.
+- **TODO:** answer the open questions (what moves an item into `loading`; what is persisted; how the
+  hook and the reducer relate; where coordinates/units/id come from when saving); tests (deferred).
+- **Skills used:** /review
+
+## 2026-12-09 — Saved locations: persistence, per-item refetch, removal
+
+- **Did:**
+  - Added `useLocalStorage(key, initialValue, { validate, normalize })`. It reads the stored value
+    lazily once on page load, validates it with a type guard, normalizes it, and writes it back on
+    every change. Invalid or unreadable data falls back to the initial value.
+  - Added `savedLocationsReducer` as a pure function (`ADD_LOCATION`, `REMOVE_LOCATION`,
+    `REFETCH_START`, `REFETCH_SUCCESS`, `REFETCH_ERROR`) plus validation (`isSavedLocationsArray`)
+    and `normalizeSavedLocations`, which resets a persisted `loading` status to `idle` and clears
+    its error. App wires it as `dispatch`, a thin wrapper over the hook's setter using the
+    functional-update form.
+  - Added `SavedLocations` (list) and `SavedLocationItem`. Each item owns an effect that fetches
+    when its status becomes `loading`, aborts in its cleanup, and ignores aborted requests.
+    Refetch and Remove buttons are passed to `WeatherCard` as children.
+  - `getWeather` now returns `WeatherData` through `toWeatherData`, so the knowledge of the API
+    response fields lives in one place instead of App and each item.
+  - `WeatherCard` takes a generic `WeatherCardData` so the same card renders both the current
+    search result and a saved location. The current-weather flow was moved into `useCurrentWeather`.
+  - "Save location" appears on a successful current result and dispatches `ADD_LOCATION`.
+- **Options considered:** `useReducer` vs `useState` plus a pure reducer function for the saved
+  collection; where the localStorage key lives (inside the hook vs a parameter); one effect in the
+  list vs one effect per item; buttons as children of `WeatherCard` vs hard-coded buttons; where
+  the API-response mapping lives; what to do with a persisted `loading` status.
+- **Decision & justification:**
+  - Revised the earlier `useReducer` decision: the collection uses `useState` inside
+    `useLocalStorage` plus a pure reducer function. Student's reason: a separate `useReducer`
+    would keep the list in two places and need an extra `useEffect` to sync them.
+  - The key is a parameter of the hook, so it stays reusable.
+  - Each saved item fetches in its own effect so items stay independent.
+  - Persisted `loading` is normalized to `idle` on load, so no item is stuck loading after a reload.
+  - The API-response mapping was moved into the service after review feedback about the duplicate;
+    the student's own justification was not recorded.
+- **Concepts explained:** the reducer as a pure state-transition function; why an effect keyed on
+  `status === 'loading'` does not loop; abort vs real error in `catch`; type guards for data read
+  from outside; what a lazy `useState` initializer does.
+- **TODO:**
+  - Decide how `ADD_LOCATION` should behave when the same location is saved again (it currently
+    replaces the existing entry, including its units).
+  - Decide whether saved items should refetch after a page reload or show the cached value; it
+    currently shows the cache with its `fetchedAt` time.
+  - `WeatherCardData` no longer rules out impossible states (success without data, error without
+    a message).
+  - Give each Refetch / Remove button and each card region a name tied to its city.
+  - Error Boundary with a test trigger (decision point not yet discussed).
+  - Tests for the reducer, the hook and the components (Deferred by student: after the main
+    functionality).
+- **Skills used:** /review

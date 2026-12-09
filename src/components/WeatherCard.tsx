@@ -1,38 +1,45 @@
-import type { CurrentWeather } from '../types';
+import type { ReactNode } from 'react';
+import type { Status, WeatherData } from '../types';
 import { getWeatherByCode } from '../utils/weatherCodes';
 
-export function WeatherCard({ currentWeather }: { currentWeather: CurrentWeather }) {
-  switch (currentWeather.status) {
-    case 'idle':
-      return null;
-    case 'loading':
-      return (
-        <section className="card flex-column" aria-busy="true">
-          Loading...
-        </section>
-      );
-    case 'error':
-      return (
-        <section className="card flex-column" role="alert">
-          {currentWeather.error}
-        </section>
-      );
-    case 'success': {
-      const { city, weather } = currentWeather;
-      return (
-        <section className="card flex-column" aria-label={`Weather in ${city}`}>
-          <h2>{city}</h2>
-          <p>
-            Temperature: {weather.temp} {weather.tempUnits}
-          </p>
-          <p>{getWeatherByCode(weather.code)}</p>
-          <p>Updated: {weather.fetchedAt}</p>
-        </section>
-      );
-    }
-    default: {
-      const exhaustive: never = currentWeather;
-      return exhaustive;
-    }
-  }
+export interface WeatherCardData {
+  name?: string;
+  status: Status;
+  weather?: WeatherData;
+  error?: string;
+}
+
+interface WeatherCardProps {
+  data: WeatherCardData;
+  children?: ReactNode;
+}
+
+export function WeatherCard({ data, children }: WeatherCardProps) {
+  const { name, status, weather, error } = data;
+
+  if (status === 'idle' && !name) return null;
+
+  return (
+    <section
+      className="card flex-row"
+      aria-busy={status === 'loading'}
+      aria-label={name ? `Weather in ${name}` : undefined}
+    >
+      <div className="flex-column">
+        {name && <h3>{name}</h3>}
+        {status === 'loading' && <p>Loading...</p>}
+        {status === 'error' && <p role="alert">{error}</p>}
+        {weather && (
+          <>
+            <p>
+              Temperature: {weather.temp} {weather.tempUnits}
+            </p>
+            <p>{getWeatherByCode(weather.code)}</p>
+            <p>Updated: {weather.fetchedAt}</p>
+          </>
+        )}
+      </div>
+      {children && <div className="flex-row">{children}</div>}
+    </section>
+  );
 }

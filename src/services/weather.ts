@@ -1,4 +1,11 @@
-import type { ForecastResponse, GeocodingResponse, GeocodingResult, Units } from '../types';
+import type {
+  ForecastResponse,
+  GeocodingResponse,
+  GeocodingResult,
+  Units,
+  WeatherData,
+} from '../types';
+import { getCurrentDate } from '../utils/helpers';
 
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
@@ -29,7 +36,7 @@ export async function getWeather(
   location: Pick<GeocodingResult, 'latitude' | 'longitude'>,
   units: Units = 'metric',
   signal?: AbortSignal,
-): Promise<ForecastResponse> {
+): Promise<WeatherData> {
   const isImperial = units === 'imperial';
 
   const params = new URLSearchParams({
@@ -44,8 +51,17 @@ export async function getWeather(
     const res = await fetch(`${FORECAST_URL}?${params}`, { signal });
     if (!res.ok) throw new Error();
     const data: ForecastResponse = await res.json();
-    return data;
+    return toWeatherData(data);
   } catch {
     throw new Error('Could not load weather data. Please try again.');
   }
+}
+
+export function toWeatherData(forecast: ForecastResponse): WeatherData {
+  return {
+    tempUnits: forecast.current_units.temperature_2m,
+    temp: forecast.current.temperature_2m,
+    code: forecast.current.weather_code,
+    fetchedAt: getCurrentDate(),
+  };
 }

@@ -3,8 +3,11 @@ export interface WeatherParams {
   units: Units;
 }
 
-export type Units = 'metric' | 'imperial';
-export type Status = 'idle' | 'loading' | 'success' | 'error';
+export const UNITS = ['metric', 'imperial'] as const;
+export type Units = (typeof UNITS)[number];
+
+export const STATUSES = ['idle', 'loading', 'success', 'error'] as const;
+export type Status = (typeof STATUSES)[number];
 
 export interface SavedLocation {
   id: string;
@@ -53,5 +56,13 @@ export interface WeatherData {
 export type CurrentWeather =
   | { status: 'idle' }
   | { status: 'loading' }
-  | { status: 'success'; city: string; weather: WeatherData }
+  | {
+      id: string;
+      status: 'success';
+      name: string;
+      latitude: number;
+      longitude: number;
+      units: Units;
+      weather: WeatherData;
+    }
   | { status: 'error'; error: string };

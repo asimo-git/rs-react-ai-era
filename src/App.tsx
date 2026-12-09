@@ -1,46 +1,47 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { SearchBar } from './components/SearchBar';
-import type { CurrentWeather, WeatherParams } from './types';
-import { getCoordinates, getWeather } from './services/weather';
+import type { SavedLocation, WeatherParams } from './types';
 import { WeatherCard } from './components/WeatherCard';
-import { getCurrentDate } from './utils/helpers';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import {
+  isSavedLocationsArray,
+  normalizeSavedLocations,
+  savedLocationsReducer,
+  type SavedLocationsAction,
+} from './utils/savedLocationsReducer';
+import { useCurrentWeather } from './hooks/useCurrentWeather';
+import { SavedLocations } from './components/SavedLocations';
+import { SAVED_LOCATIONS_KEY } from './utils/constants';
+// import { SavedLocations } from './components/SavedLocations';
 
 export function App() {
   const [weatherParams, setWeatherParams] = useState<WeatherParams | null>(null);
-  const [currentWeather, setCurrentWeather] = useState<CurrentWeather>({ status: 'idle' });
+  const currentWeather = useCurrentWeather(weatherParams);
 
-  useEffect(() => {
-    if (!weatherParams) return;
+  const [savedLocations, setSavedLocations] = useLocalStorage<SavedLocation[]>(
+    SAVED_LOCATIONS_KEY,
+    [],
+    {
+      validate: isSavedLocationsArray,
+      normalize: normalizeSavedLocations,
+    },
+  );
 
-    const controller = new AbortController();
-    const fetchWeather = async () => {
-      try {
-        setCurrentWeather({ status: 'loading' });
-        const coordinates = await getCoordinates(weatherParams.city, controller.signal);
-        const weather = await getWeather(coordinates, weatherParams.units, controller.signal);
+  const dispatch = useCallback(
+    (action: SavedLocationsAction) => {
+      setSavedLocations((prev) => savedLocationsReducer(prev, action));
+    },
+    [setSavedLocations],
+  );
 
-        setCurrentWeather({
-          status: 'success',
-          city: coordinates.name,
-          weather: {
-            tempUnits: weather.current_units.temperature_2m,
-            temp: weather.current.temperature_2m,
-            code: weather.current.weather_code,
-            fetchedAt: getCurrentDate(),
-          },
-        });
-      } catch (error) {
-        if (controller.signal.aborted) return;
-        setCurrentWeather({ status: 'error', error: (error as Error).message });
-      }
-    };
+  const handleSaveCurrent = () => {
+    if (currentWeather.status !== 'success') return;
 
-    fetchWeather();
-
-    return () => {
-      controller.abort();
-    };
-  }, [weatherParams]);
+    dispatch({
+      type: 'ADD_LOCATION',
+      payload: currentWeather,
+    });
+  };
 
   return (
     <div className="app-container flex-column">
@@ -49,7 +50,14 @@ export function App() {
         <SearchBar onSearch={setWeatherParams} isLoading={currentWeather.status === 'loading'} />
       </header>
       <main>
-        <WeatherCard currentWeather={currentWeather} />
+        <WeatherCard data={currentWeather}>
+          {currentWeather.status === 'success' && (
+            <button type="button" onClick={handleSaveCurrent}>
+              Save location
+            </button>
+          )}
+        </WeatherCard>
+        <SavedLocations locations={savedLocations} dispatch={dispatch} />
       </main>
     </div>
   );
