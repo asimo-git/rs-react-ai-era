@@ -1,7 +1,13 @@
 import { useState } from 'react';
 import type { Units, WeatherParams } from '../types';
 
-export function SearchBar({ onSearch }: { onSearch: (params: WeatherParams) => void }) {
+export function SearchBar({
+  onSearch,
+  isLoading,
+}: {
+  onSearch: (params: WeatherParams) => void;
+  isLoading: boolean;
+}) {
   const [city, setCity] = useState('');
   const [units, setUnits] = useState<Units>('metric');
 
@@ -22,7 +28,7 @@ export function SearchBar({ onSearch }: { onSearch: (params: WeatherParams) => v
         onChange={(e) => setCity(e.target.value)}
       />
 
-      <button type="submit" disabled={!city.trim()} aria-label="Search for weather">
+      <button type="submit" disabled={isLoading || !city.trim()} aria-label="Search for weather">
         🔍
       </button>
 

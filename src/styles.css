@@ -36,8 +36,13 @@ body {
 }
 
 h1 {
-  margin: 0;
   font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
 }
 
 input,
@@ -86,6 +91,12 @@ button:disabled {
   gap: var(--gap);
 }
 
+.flex-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
 .flex-row > input {
   flex: 1 1 14rem;
   min-width: 0;
@@ -96,6 +107,7 @@ button:disabled {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  min-height: 140px;
 }
 
 .error {
