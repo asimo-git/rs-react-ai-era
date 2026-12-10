@@ -16,6 +16,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import './styles.css';
+import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -24,6 +25,14 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary
+      fallback={
+        <p role="alert">
+          Oops, something went wrong. <br></br> Try reloading the page.
+        </p>
+      }
+    >
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 );

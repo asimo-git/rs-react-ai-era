@@ -12,7 +12,8 @@ import {
 import { useCurrentWeather } from './hooks/useCurrentWeather';
 import { SavedLocations } from './components/SavedLocations';
 import { SAVED_LOCATIONS_KEY } from './utils/constants';
-// import { SavedLocations } from './components/SavedLocations';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { ErrorTestButton } from './components/ErrorTestButton';
 
 export function App() {
   const [weatherParams, setWeatherParams] = useState<WeatherParams | null>(null);
@@ -36,7 +37,6 @@ export function App() {
 
   const handleSaveCurrent = () => {
     if (currentWeather.status !== 'success') return;
-
     dispatch({
       type: 'ADD_LOCATION',
       payload: currentWeather,
@@ -49,16 +49,19 @@ export function App() {
         <h1>Weather Dashboard</h1>
         <SearchBar onSearch={setWeatherParams} isLoading={currentWeather.status === 'loading'} />
       </header>
-      <main>
-        <WeatherCard data={currentWeather}>
-          {currentWeather.status === 'success' && (
-            <button type="button" onClick={handleSaveCurrent}>
-              Save location
-            </button>
-          )}
-        </WeatherCard>
-        <SavedLocations locations={savedLocations} dispatch={dispatch} />
-      </main>
+      <ErrorBoundary fallback={<p role="alert">Something went wrong. Try reloading the page.</p>}>
+        <main>
+          <WeatherCard data={currentWeather}>
+            {currentWeather.status === 'success' && (
+              <button type="button" onClick={handleSaveCurrent}>
+                Save location
+              </button>
+            )}
+          </WeatherCard>
+          <SavedLocations locations={savedLocations} dispatch={dispatch} />
+          <ErrorTestButton />
+        </main>
+      </ErrorBoundary>
     </div>
   );
 }

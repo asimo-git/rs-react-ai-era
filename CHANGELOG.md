@@ -117,3 +117,33 @@
   - Tests for the reducer, the hook and the components (Deferred by student: after the main
     functionality).
 - **Skills used:** /review
+
+## 2026-12-10 — Error Boundary
+
+- **Did:**
+  - Added `ErrorBoundary`, a class component that uses `getDerivedStateFromError` to switch to a
+    fallback UI. Errors are logged once, through React's default reporting of caught errors; the
+    extra `console.error` in `componentDidCatch` was removed after the student noticed each error
+    was logged twice.
+  - Placed one boundary around `<main>` in `App` and a second one around `<App />` in `main.tsx`.
+    The fallback message uses `role="alert"`.
+  - Added `ErrorTestButton`: it sets state in the click handler and throws during the next render,
+    so the boundary actually catches it (an error thrown directly from `onClick` would not be caught).
+- **Options considered:** boundary placement (whole app / `<main>` / around each card / several
+  boundaries per block); recovery (reload / reset the boundary / message only); logging (console
+  only / message plus console / details shown in the UI).
+- **Decision & justification:**
+  - The simplest setup, because the task only requires demonstrating the boundary (fallback UI,
+    test trigger, logging).
+  - The outer boundary around `App` is a last resort on top of the one around `<main>`, so the
+    solution does not look lazy.
+  - Recovery is a "reload the page" message, with no reset button.
+  - In a real application the student would design it differently: boundaries around individual
+    cards so they stay independent.
+- **Concepts explained:** which errors a boundary catches (render errors) and which it does not
+  (event handlers, async code); why it must be a class component; render-time throw vs throw in a
+  click handler.
+- **TODO:** tests for the boundary (silence `console.error` in the test so the output stays clean);
+  tests for the reducer, hook and components (Deferred by student until now: the main functionality
+  is done); deploy and add the link to the PR description.
+- **Skills used:** /options, /review
