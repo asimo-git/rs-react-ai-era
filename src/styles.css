@@ -1,12 +1,11 @@
 :root {
-  --bg: #d8d2cf;
+  --bg: #85ced1;
   --surface: #ffffff;
-  --text: #2e3604;
-  --accent: #4e5e07;
-  --accent-hover: #e19d29;
-  --border: #8d8179;
+  --text: #0d3336;
+  --accent: #1f6f75;
+  --accent-hover: #e0775a;
+  --border: #4f9a9f;
   --danger: #b3261e;
-
   --radius: 8px;
   --gap: 12px;
 }
@@ -31,16 +30,15 @@ body {
 }
 
 .app-container {
-  width: min(100%, 960px);
-  padding: clamp(12px, 2vw, 32px) clamp(16px, 4vw, 38px);
+  width: min(100%, 780px);
+  padding: 0 clamp(16px, 4vw, 38px);
+  margin: 0 auto;
 }
 
 h1 {
   font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
 }
 
-h1,
-h2,
 h3,
 p {
   margin: 0;
@@ -110,11 +108,69 @@ button:disabled {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  min-height: 140px;
+  min-height: 165px;
+  flex-wrap: nowrap;
+  box-shadow: 0 2px 8px rgb(13 51 54 / 0.12);
+}
+
+.card[aria-busy='true'] p:not([role='alert']) {
+  position: relative;
+  min-height: 32px;
+  padding-left: 40px;
+  line-height: 32px;
+  color: var(--accent);
+}
+
+.card[aria-busy='true'] p:not([role='alert'])::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent-hover);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.card > .flex-column {
+  flex: 1 1 230px;
+  min-width: 0;
+}
+
+.card,
+ul > li {
+  animation: fade-up 0.35s ease-out backwards;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 .error {
   color: var(--danger);
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.error-test-button {
+  margin: var(--gap) auto;
+  background-color: var(--danger);
+  display: block;
 }
 
 @media (hover: hover) {
@@ -122,5 +178,12 @@ button:disabled {
     color: var(--text);
     background: var(--accent-hover);
     border-color: var(--accent-hover);
+  }
+}
+
+@media (max-width: 500px) {
+  .card {
+    flex-wrap: wrap;
+    min-height: 204px;
   }
 }

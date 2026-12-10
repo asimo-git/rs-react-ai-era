@@ -147,3 +147,69 @@
   tests for the reducer, hook and components (Deferred by student until now: the main functionality
   is done); deploy and add the link to the PR description.
 - **Skills used:** /options, /review
+
+## 2026-12-10 — Tests
+
+- **Did:**
+  - Wrote tests for the components (`SearchBar`, `WeatherCard`, `SavedLocationItem`, `ErrorBoundary`),
+    the hooks (`useLocalStorage`, `useCurrentWeather`), the pure logic (`savedLocationsReducer`,
+    `isSavedLocationsArray`, `normalizeSavedLocations`), the service layer (`weather.ts`) and an
+    integration test of `App` (search, then save the result into the saved list).
+  - Mocked the network at the service boundary for component and hook tests, and stubbed the global
+    `fetch` for the service tests; `localStorage` is cleared before each test, and `console.error`
+    is silenced in the Error Boundary test.
+  - After review, `SavedLocationItem` tests no longer mock `WeatherCard` and assert what the user
+    sees instead of props passed to a child. Added tests that a non-loading item does not request
+    weather and that Refetch is disabled while loading.
+  - Coverage after the tests: 92.81% statements, 87.37% branches, 98.03% functions, 96.29% lines.
+- **Options considered:** What to test first (components / hooks and pure logic / the whole app);
+  mocking a child component vs rendering the real one; mocking the network at `fetch` vs at the
+  service module; testing only through the UI vs also testing pure logic directly.
+- **Decision & justification:**
+  - Behaviour is what is visible to the user; implementation is anything that can change without
+    changing the behaviour. Tests assert behaviour.
+  - Started with components because they are closest to what the user sees and does. Such tests
+    barely depend on the internal structure, so they survive refactoring, and a single component
+    test exercises a lot of code at once, which gives coverage quickly and finds errors at the
+    seams between pieces.
+  - Pure logic (reducer, validators, hooks) is also tested directly, because its edge cases are
+    expensive to reach through the UI.
+  - `ADD_LOCATION` with an id that already exists replaces the stored entry (including its units).
+    Kept as intentional and documented by tests in the reducer and in `useCurrentWeather`; the
+    student's own justification is not recorded.
+  - Tests were deferred earlier ("Deferred by student") until the main functionality was complete;
+    that deferral is now resolved.
+- **Concepts explained:** querying by role and accessible name; `renderHook` with changing props;
+  stubbing `fetch` and `localStorage`; why an Error Boundary test must silence `console.error`;
+  why a child component should not be mocked when it can be rendered for real.
+- **TODO:** optional test for `ErrorTestButton` (click renders the fallback); run lint, format,
+  build and the harness check; deploy the app and add the link to the PR description; open the PR
+  into `functional-components`.
+- **Skills used:** /review
+
+## 2026-12-10 — Weather card visibility rules and visual polish
+
+- **Did:**
+  - `WeatherCard` shows weather data only in two cases: `success` (fresh data) and `idle` (cached
+    data, shown together with its update time, e.g. after a page reload). While loading or after
+    an error it shows only the city name and the status message.
+  - Heading levels were adjusted: page title h1, "Saved Locations" h2, city names h3.
+  - Reworked the stylesheet: a new colour palette (including the 2027 colour-of-the-year accent
+    added by the student), a loading spinner on the loading line only, card entrance animation,
+    reserved card height so the layout does not jump between states, and a responsive layout
+    for narrow screens.
+- **Options considered:** Keep showing the last known weather during a refetch and after an error
+  vs show only fresh data; how a saved location in `idle` status (a `loading` one normalized after
+  a page reload) should look.
+- **Decision & justification:**
+  - Show only fresh data during loading and after an error: the student's reason is that stale
+    weather next to a loading indicator or an error is worse than nothing, because nobody needs
+    old weather.
+  - Show cached data in `idle` so that a restored saved location keeps its last known weather,
+    labelled with its update time.
+- **Concepts explained:** how `aria-busy` and `role="alert"` interact with the visible states;
+  why a class on the loading line is more reliable than a selector on every paragraph in the card.
+- **TODO:** a test for `idle` with cached weather (the card shows the stored data); the optional
+  `ErrorTestButton` test; the page's heading structure (the current-weather card sits right under
+  the h1, so the h2 level is skipped there).
+- **Skills used:** None.

@@ -29,7 +29,7 @@ export function WeatherCard({ data, children }: WeatherCardProps) {
         {name && <h3>{name}</h3>}
         {status === 'loading' && <p>Loading...</p>}
         {status === 'error' && <p role="alert">{error}</p>}
-        {weather && (
+        {weather && (status === 'success' || status === 'idle') && (
           <>
             <p>
               Temperature: {weather.temp} {weather.tempUnits}
