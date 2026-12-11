@@ -1,20 +1,67 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { useCallback, useState } from 'react';
+import { SearchBar } from './components/SearchBar';
+import type { SavedLocation, WeatherParams } from './types';
+import { WeatherCard } from './components/WeatherCard';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import {
+  isSavedLocationsArray,
+  normalizeSavedLocations,
+  savedLocationsReducer,
+  type SavedLocationsAction,
+} from './utils/savedLocationsReducer';
+import { useCurrentWeather } from './hooks/useCurrentWeather';
+import { SavedLocations } from './components/SavedLocations';
+import { SAVED_LOCATIONS_KEY } from './utils/constants';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { ErrorTestButton } from './components/ErrorTestButton';
+
 export function App() {
+  const [weatherParams, setWeatherParams] = useState<WeatherParams | null>(null);
+  const currentWeather = useCurrentWeather(weatherParams);
+
+  const [savedLocations, setSavedLocations] = useLocalStorage<SavedLocation[]>(
+    SAVED_LOCATIONS_KEY,
+    [],
+    {
+      validate: isSavedLocationsArray,
+      normalize: normalizeSavedLocations,
+    },
+  );
+
+  const dispatch = useCallback(
+    (action: SavedLocationsAction) => {
+      setSavedLocations((prev) => savedLocationsReducer(prev, action));
+    },
+    [setSavedLocations],
+  );
+
+  const handleSaveCurrent = () => {
+    if (currentWeather.status !== 'success') return;
+    dispatch({
+      type: 'ADD_LOCATION',
+      payload: currentWeather,
+    });
+  };
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <div className="app-container flex-column">
+      <header>
+        <h1>Weather Dashboard</h1>
+        <SearchBar onSearch={setWeatherParams} isLoading={currentWeather.status === 'loading'} />
+      </header>
+      <ErrorBoundary fallback={<p role="alert">Something went wrong. Try reloading the page.</p>}>
+        <main>
+          <WeatherCard data={currentWeather}>
+            {currentWeather.status === 'success' && (
+              <button type="button" onClick={handleSaveCurrent}>
+                Save location
+              </button>
+            )}
+          </WeatherCard>
+          <SavedLocations locations={savedLocations} dispatch={dispatch} />
+          <ErrorTestButton />
+        </main>
+      </ErrorBoundary>
+    </div>
   );
 }
