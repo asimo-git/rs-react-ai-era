@@ -14,7 +14,6 @@ export type SavedLocationsAction =
   | { type: 'REFETCH_SUCCESS'; id: string; weather: WeatherData }
   | { type: 'REFETCH_ERROR'; id: string; error: string };
 
-//  validation
 const isFiniteNumber = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value);
 
@@ -55,7 +54,6 @@ export function isSavedLocationsArray(array: unknown): array is SavedLocation[] 
   return Array.isArray(array) && array.every((item) => isSavedLocation(item));
 }
 
-/** Resets any transient loading state restored from persistence back to idle. */
 export function normalizeSavedLocations(locations: SavedLocation[]): SavedLocation[] {
   if (!locations.some((location) => location.status === 'loading')) {
     return locations;

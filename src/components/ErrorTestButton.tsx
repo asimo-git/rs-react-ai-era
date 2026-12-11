@@ -1,4 +1,3 @@
-// components/ErrorTestButton.tsx
 import { useState } from 'react';
 
 export function ErrorTestButton() {

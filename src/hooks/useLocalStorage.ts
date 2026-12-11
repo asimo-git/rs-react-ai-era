@@ -23,7 +23,6 @@ function readStorageValue<T>(key: string, fallback: T, options: UseLocalStorageO
   }
 }
 
-/** Persists a stateful value in localStorage and syncs updates under the given key. */
 export function useLocalStorage<T>(
   key: string,
   initialValue: T,
