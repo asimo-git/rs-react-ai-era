@@ -1,0 +1,81 @@
+import { redirect, type LoaderFunctionArgs } from 'react-router';
+
+const BASE_URL = 'https://rickandmortyapi.com/api/character';
+
+export interface Character {
+  id: number;
+  name: string;
+  status: string;
+  species: string;
+  image: string;
+  gender: string;
+}
+
+export interface CharactersResponse {
+  info: { count: number; pages: number; next: string | null; prev: string | null };
+  results: Character[];
+}
+
+export interface CharactersResult {
+  page: number;
+  search: string;
+  items: Character[];
+  totalPages: number;
+  error?: string;
+}
+
+export async function catalogLoader({ request }: LoaderFunctionArgs): Promise<CharactersResult> {
+  const url = new URL(request.url);
+  const rawPage = url.searchParams.get('page');
+  const page = rawPage !== null && /^[1-9]\d*$/u.test(rawPage) ? Number(rawPage) : 1;
+
+  if (rawPage !== String(page)) {
+    url.searchParams.set('page', String(page));
+    throw redirect(`${url.pathname}${url.search}`);
+  }
+
+  const search = url.searchParams.get('search')?.trim() ?? '';
+  try {
+    const data = await fetchCharacters(search, page, request.signal);
+    return { page, search, items: data.results, totalPages: data.info.pages };
+  } catch (error: unknown) {
+    return {
+      page,
+      search,
+      items: [],
+      totalPages: 0,
+      error: error instanceof Error ? error.message : 'Failed to load data',
+    };
+  }
+}
+
+async function fetchCharacters(
+  search: string,
+  page: number,
+  signal: AbortSignal,
+): Promise<CharactersResponse> {
+  const url = new URL(BASE_URL);
+  url.searchParams.set('page', String(page));
+  if (search) url.searchParams.set('name', search);
+  const response = await fetch(url, { signal });
+
+  if (response.status === 404) {
+    return { info: { count: 0, pages: 0, next: null, prev: null }, results: [] };
+  }
+  if (!response.ok) throw new Error('Failed to fetch characters');
+
+  const data: unknown = await response.json();
+  if (!isCharactersResponse(data)) throw new Error('Unexpected API response');
+  return data;
+}
+
+function isCharactersResponse(value: unknown): value is CharactersResponse {
+  if (typeof value !== 'object' || value === null) return false;
+  const { info, results } = value as { info?: unknown; results?: unknown };
+  return (
+    typeof info === 'object' &&
+    info !== null &&
+    typeof (info as { pages?: unknown }).pages === 'number' &&
+    Array.isArray(results)
+  );
+}

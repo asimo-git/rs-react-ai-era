@@ -35,3 +35,19 @@
 - **Decision & justification (links):** `NavLink`: it is semantically more correct, and I use it to style the active link.
 - **Tests:** Wrapped the `Layout` smoke test in `MemoryRouter` so it does not fail; real tests will come later.
 - **TODO:** Build the catalog page.
+
+## 2026-12-14 — Catalog page plan
+
+- **Did:** Planned the catalog page: `SearchBar`, card list with loading and error states, pagination, outlet for details.
+- **Options considered:** Component state with fetching in components vs route loader with `useLoaderData`.
+- **Decision & justification:** No component state; data is loaded via a loader, and search uses React Router `Form`, which changes the URL so the router reacts with a request. The URL is the single source of truth.
+- **Concepts explained:** `useNavigation`, `HydrateFallback`, empty search response of the API.
+- **TODO:** Loader and types, list, search, pagination.
+
+## 2026-12-14 — Catalog loader and search
+
+- **Did:** Added `catalogLoader` with types and a response type guard, redirect to a normalized `page`, and `SearchBar` based on React Router `Form`.
+- **Options considered:** `return redirect` vs `throw redirect`.
+- **Decision & justification:** `throw`, so the loader's return type does not change and there is no extra type to filter out; the function is simply interrupted.
+- **Concepts explained:** `response.json()` returns `any`; remounting an input via `key`; `navigation.location`.
+- **TODO:** Card list with loading and error states, pagination, `HydrateFallback` (after the list exists).

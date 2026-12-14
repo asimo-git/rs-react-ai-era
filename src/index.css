@@ -28,12 +28,6 @@ header {
   border-bottom: 2px solid var(--color-green);
 }
 
-.flex-container {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
 main {
   padding: 1.5rem;
 }
@@ -94,4 +88,10 @@ input {
     color var(--transition),
     background-color var(--transition),
     border-color var(--transition);
+}
+
+.flex-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
