@@ -24,3 +24,14 @@
 - **Decision & justification (structure):** A page is a standalone screen. `Details` is a panel rendered only in the `CatalogPage` outlet and meaningless without it, so it lives next to its owner. `components/` is only for things shared by several pages.
 - **Concepts explained:** Nested routes, `Outlet`.
 - **TODO:** Implement the route tree and layout.
+
+## 2026-12-14 — Base styles and header
+
+- **Did:** AI drafted minimal vanilla CSS with color variables at the student's request; the student reworked it (removed unused page-specific classes, added `.flex-container`, `box-sizing` reset and transitions). The student built the header in `Layout` with `nav` and `NavLink`.
+- **Options considered:** Styling: not part of the task requirements. Header links: `Link` vs `NavLink`.
+- **Decision & justification:** Styling draft delegated to AI to stay focused on the task; minimal styles in a Rick and Morty palette, then adjusted by the student.
+- **Decision & justification (links):** Chose `NavLink`. Justification still owed.
+- **Concepts explained:** `NavLink` active class, semantic `nav`.
+- **Decision & justification (links):** `NavLink`: it is semantically more correct, and I use it to style the active link.
+- **Tests:** Wrapped the `Layout` smoke test in `MemoryRouter` so it does not fail; real tests will come later.
+- **TODO:** Build the catalog page.
