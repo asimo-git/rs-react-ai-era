@@ -51,3 +51,13 @@
 - **Decision & justification:** `throw`, so the loader's return type does not change and there is no extra type to filter out; the function is simply interrupted.
 - **Concepts explained:** `response.json()` returns `any`; remounting an input via `key`; `navigation.location`.
 - **TODO:** Card list with loading and error states, pagination, `HydrateFallback` (after the list exists).
+- **Skills used:** /review
+
+## 2026-12-14 — Card list, search refinements
+
+- **Did:** Added `CharactersList` with loading, error and empty states; moved search parameter parsing into pure helpers; `SearchBar` skips a submit when the query did not change (unless the last load failed).
+- **Options considered:** Hooks next to the page vs a shared `hooks/` directory; nested ternary vs early returns/ifs for list states; where to parse search params.
+- **Decision & justification:** Hooks live in `hooks/`: they are always kept in a separate directory so page folders are not cluttered. Nested ternary kept: it is the most compact option and reads better than many ifs. Search params parsing: pure helper functions. No request when the query is unchanged: the server should not be hit for the same data.
+- **Concepts explained:** `useNavigation` vs location, `status` role for loading indicators, repeated parsing logic.
+- **Skills used:** /review
+- **TODO:** Pagination, `HydrateFallback`.

@@ -1,4 +1,5 @@
 import { redirect, type LoaderFunctionArgs } from 'react-router';
+import { parsePage, parseSearch } from '../../utils/helpers';
 
 const BASE_URL = 'https://rickandmortyapi.com/api/character';
 
@@ -27,14 +28,14 @@ export interface CharactersResult {
 export async function catalogLoader({ request }: LoaderFunctionArgs): Promise<CharactersResult> {
   const url = new URL(request.url);
   const rawPage = url.searchParams.get('page');
-  const page = rawPage !== null && /^[1-9]\d*$/u.test(rawPage) ? Number(rawPage) : 1;
+  const page = parsePage(url.searchParams);
 
   if (rawPage !== String(page)) {
     url.searchParams.set('page', String(page));
     throw redirect(`${url.pathname}${url.search}`);
   }
 
-  const search = url.searchParams.get('search')?.trim() ?? '';
+  const search = parseSearch(url.searchParams);
   try {
     const data = await fetchCharacters(search, page, request.signal);
     return { page, search, items: data.results, totalPages: data.info.pages };
