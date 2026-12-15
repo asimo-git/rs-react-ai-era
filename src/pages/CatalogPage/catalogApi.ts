@@ -29,17 +29,28 @@ export async function catalogLoader({ request }: LoaderFunctionArgs): Promise<Ch
   const url = new URL(request.url);
   const rawPage = url.searchParams.get('page');
   const page = parsePage(url.searchParams);
+  const search = parseSearch(url.searchParams);
 
   if (rawPage !== String(page)) {
     url.searchParams.set('page', String(page));
     throw redirect(`${url.pathname}${url.search}`);
   }
 
-  const search = parseSearch(url.searchParams);
   try {
     const data = await fetchCharacters(search, page, request.signal);
+
+    if (data.results.length === 0 && page > 1) {
+      const firstPage = await fetchCharacters(search, 1, request.signal);
+      if (firstPage.info.pages > 0) {
+        url.searchParams.set('page', String(firstPage.info.pages));
+        throw redirect(`${url.pathname}${url.search}`);
+      }
+    }
+
     return { page, search, items: data.results, totalPages: data.info.pages };
   } catch (error: unknown) {
+    if (error instanceof Response) throw error;
+
     return {
       page,
       search,
@@ -49,6 +60,31 @@ export async function catalogLoader({ request }: LoaderFunctionArgs): Promise<Ch
     };
   }
 }
+
+// export async function catalogLoader({ request }: LoaderFunctionArgs): Promise<CharactersResult> {
+//   const url = new URL(request.url);
+//   const rawPage = url.searchParams.get('page');
+//   const page = parsePage(url.searchParams);
+
+//   if (rawPage !== String(page)) {
+//     url.searchParams.set('page', String(page));
+//     throw redirect(`${url.pathname}${url.search}`);
+//   }
+
+//   const search = parseSearch(url.searchParams);
+//   try {
+//     const data = await fetchCharacters(search, page, request.signal);
+//     return { page, search, items: data.results, totalPages: data.info.pages };
+//   } catch (error: unknown) {
+//     return {
+//       page,
+//       search,
+//       items: [],
+//       totalPages: 0,
+//       error: error instanceof Error ? error.message : 'Failed to load data',
+//     };
+//   }
+// }
 
 async function fetchCharacters(
   search: string,

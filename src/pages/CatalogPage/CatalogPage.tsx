@@ -1,4 +1,5 @@
 import { CharactersList } from './CharactersList';
+import { Pagination } from './Pagination';
 import { SearchBar } from './SearchBar';
 
 export function CatalogPage() {
@@ -6,6 +7,7 @@ export function CatalogPage() {
     <>
       <SearchBar />
       <CharactersList />
+      <Pagination />
     </>
   );
 }

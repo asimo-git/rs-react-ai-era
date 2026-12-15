@@ -8,10 +8,9 @@ export function CharactersList() {
   const location = useLocation();
 
   return (
-    <section>
-      {isLoading ? (
-        <output className="loader" aria-label="Loading characters"></output>
-      ) : error ? (
+    <section className={isLoading ? 'list loading' : 'list'} aria-busy={isLoading}>
+      {isLoading && <output className="loader" aria-label="Loading characters"></output>}
+      {error ? (
         <div role="alert">{error}</div>
       ) : items.length === 0 ? (
         <output>Characters not found</output>

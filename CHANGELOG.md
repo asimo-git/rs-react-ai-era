@@ -61,3 +61,14 @@
 - **Concepts explained:** `useNavigation` vs location, `status` role for loading indicators, repeated parsing logic.
 - **Skills used:** /review
 - **TODO:** Pagination, `HydrateFallback`.
+
+## 2026-12-14 — Pagination
+
+- **Did:** Added `Pagination` with `Link`s, a page window helper, out-of-range page handling in the loader (redirect to the last page), pagination stays visible during loading; styles for the disabled state adjusted by the student.
+- **Options considered:** Links vs buttons with navigation.
+- **Decision & justification:** Links: the page lives in the URL, so `<Link>` gives opening in a new tab, history and accessibility without extra code.
+- **Decision & justification (page window):** The last page is always reachable, so the user sees how many pages exist; page 1 appears only near the end of the list, so the user can jump back to the start from the last pages. It is not needed in the middle.
+- **Decision & justification (paging closes details):** Changing the page closes the open details: this seems the more logical and expected behavior for the user.
+- **Concepts explained:** `aria-disabled`, `aria-current`, API 404 on out-of-range pages.
+- **Skills used:** /review
+- **TODO:** Check an empty search combined with an out-of-range page, `HydrateFallback`, details route.
