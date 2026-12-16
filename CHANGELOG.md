@@ -84,3 +84,20 @@
 - **Concepts explained:** Returning promises from loaders, `Suspense`, `Await`, type predicates.
 - **Skills used:** /options, /review
 - **TODO:** Loading indicator accessibility, focus after closing the details, catalog loading approach.
+
+## 2026-12-16 — Route error handling
+
+- **Did:** Added `ErrorPage` and two error boundaries: one around all routes inside the layout, one on the details route. Reworked the 404 page; removed the apostrophe from its text and the dash from the error title.
+- **Options considered:** One boundary for everything; boundaries per route; wrapping the layout/header too.
+- **Decision & justification:** Two boundaries: the details have their own request to the server, so an error there should not replace the whole page. The header is not wrapped by a boundary: it is only three lines of markup. The look of the error screens is fine as it is.
+- **Concepts explained:** `errorElement` bubbling, `useRouteError`, `isRouteErrorResponse`; loaders here return errors as data, so boundaries catch render errors and thrown responses.
+- **Skills used:** /review
+- **TODO:** Tests for both boundaries (later, by student), catalog loading approach, loading indicator accessibility.
+
+## 2026-12-16 — Catalog loading approach
+
+- **Did:** Kept awaiting data in `catalogLoader`; added `HydrateFallback` with a loading indicator for the first load of the catalog route.
+- **Options considered:** A) await in the loader, indicator from `useNavigation`; B) loader returns a promise, `Await` + `Suspense`; C) loader returns a promise, `use` + `Suspense`.
+- **Decision & justification:** A. In B and C every consumer would have to wait for the promise itself (`Pagination` needs `totalPages`, `SearchBar` needs `error`), the redirect to the last page can only happen after the response, and there would be either no indicator or a separate skeleton, while I want to stay with minimal code. Having both loader styles (details use a promise, catalog awaits) is also fine for a learning project.
+- **Concepts explained:** `HydrateFallback` vs `useNavigation` (initial load vs later navigations).
+- **TODO:** Check the first-load behavior manually (header visible, no layout jump).
