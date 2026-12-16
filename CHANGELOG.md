@@ -72,3 +72,15 @@
 - **Concepts explained:** `aria-disabled`, `aria-current`, API 404 on out-of-range pages.
 - **Skills used:** /review
 - **TODO:** Check an empty search combined with an out-of-range page, `HydrateFallback`, details route.
+
+## 2026-12-14 — Details panel
+
+- **Did:** Added `detailLoader` returning a promise and the `Details` panel rendered in the catalog outlet, with a loading indicator and a close link that keeps `page` and `search`; registered the details route with its loader. Made `isCharacter` check every field of the `Character` type.
+- **Options considered:** Loader vs fetching inside the component; close via a `Link` vs `navigate(-1)`; how to keep the `Character` type and its runtime check consistent.
+- **Decision & justification:** Loader that returns a promise, so the loading indicator can be shown in the component where it is more logical.
+- **Decision & justification (close control):** `Link`: semantic, predictable, needs no handlers, and navigation works correctly.
+- **Decision & justification (type guard):** The guard checks all fields of the type, so the type and the runtime check say the same thing; extra defensive checks were removed from the component. I do not want to rely 100% on the server response, so validation stays at the boundary.
+- **Decision & justification (catalog loading approach):** Deferred by student — awaiting in the loader vs returning a promise (`Await` / `use`); revisit in the next commit.
+- **Concepts explained:** Returning promises from loaders, `Suspense`, `Await`, type predicates.
+- **Skills used:** /options, /review
+- **TODO:** Loading indicator accessibility, focus after closing the details, catalog loading approach.

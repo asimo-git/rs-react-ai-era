@@ -4,7 +4,7 @@ import { CatalogPage } from './pages/CatalogPage/CatalogPage';
 import { Details } from './pages/CatalogPage/Details';
 import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
 import { AboutPage } from './pages/AboutPage/AboutPage';
-import { catalogLoader } from './pages/CatalogPage/catalogApi';
+import { catalogLoader, detailLoader } from './pages/CatalogPage/catalogApi';
 
 export const router = createBrowserRouter([
   {
@@ -13,7 +13,7 @@ export const router = createBrowserRouter([
       {
         path: '/',
         element: <CatalogPage />,
-        children: [{ path: 'details/:id', element: <Details /> }],
+        children: [{ path: 'details/:id', element: <Details />, loader: detailLoader }],
         loader: catalogLoader,
       },
       {

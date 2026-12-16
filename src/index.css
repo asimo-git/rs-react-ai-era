@@ -102,7 +102,7 @@ section {
 
 .cards-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 200px), 1fr));
   justify-content: center;
   gap: 1rem;
   padding: 0;
@@ -166,5 +166,50 @@ section {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+.catalog {
+  container-type: inline-size;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.list-container {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.details {
+  flex: 0 0 clamp(9rem, 38cqw, 24rem);
+  position: sticky;
+  top: 1rem;
+  animation: details-in 0.4s ease-out;
+}
+
+.details img {
+  width: 100%;
+}
+
+.details-card {
+  position: relative;
+  min-height: 20rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.details-close {
+  position: absolute;
+  top: 0;
+  right: 0.75rem;
+  text-decoration: none;
+}
+
+@keyframes details-in {
+  from {
+    flex-basis: 0;
+    opacity: 0;
   }
 }
