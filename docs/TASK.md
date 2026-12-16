@@ -1,11 +1,10 @@
 # Task 6 — Forms (AI era)
 
-> Part of the revised React program. See the rationale in
-> [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> Part of the revised React program. See the rationale in [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+
 > **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`forms`** branch, and create your working branch from there.
-> The accessible **modal** and **autocomplete** can be **either reused from [Task 5 — Advanced Hooks](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md)
-> or built from scratch following the same principles** — your call. Either way, this task is about **forms**,
-> so don't let those patterns become the focus.
+
+> The accessible **modal** and **autocomplete** can be **either reused from [Task 5 — Advanced Hooks](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md) or built from scratch following the same principles** — your call. Either way, this task is about **forms**, so don't let those patterns become the focus.
 
 ## 🧠 What you'll build
 
@@ -32,17 +31,17 @@ validation, and accessibility**.
 
 - [Task 5 — Advanced Hooks & Patterns](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-5-advanced-hooks.md) — the canonical **accessible modal (Portal)**,
   **controlled/uncontrolled**, and **combobox/autocomplete** patterns; reuse them here or rebuild the same way.
-- [Portals](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/portals) — modal internals, for a refresher
-- [State management (Redux Toolkit / Zustand)](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/state-management)
+- [Portals](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/portals/README.md) — modal internals, for a refresher
+- [State management (Redux Toolkit / Zustand)](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/state-management/README.md)
 - [React Hook Form](https://react-hook-form.com/) · [Zod](https://zod.dev/) or [Yup](https://github.com/jquense/yup)
 - [Playwright](https://playwright.dev/docs/intro) — end-to-end testing.
 
 ## 🤖 Working with AI (required)
 
 The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
-This starter ships the coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the
-reading for each decision in `docs/`.
+See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). This starter ships the
+coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision
+in `docs/` — the assistant follows those rules and keeps the decision log with you.
 
 **Decision points for this task:**
 
@@ -127,12 +126,29 @@ reading for each decision in `docs/`.
 
 ## FAQ
 
-**Do I reuse or rebuild the modal and autocomplete?** Either — reuse your Task 5 (Advanced Hooks) modal
+### Do I reuse or rebuild the modal and autocomplete?
+
+Either — reuse your Task 5 (Advanced Hooks) modal
 (Portal) and combobox, **or** build them from scratch following the same principles. Keep them lean; this
 task's points are for the forms, not those patterns.
-**What is an uncontrolled form here?** Inputs are not driven by React state; read values via `FormData` or
+
+### What is an uncontrolled form here?
+
+Inputs are not driven by React state; read values via `FormData` or
 refs, validate on submit.
-**Store only the latest submission?** No — keep a history and show all as cards.
-**Are Tailwind / icon libraries allowed?** Yes — they are not UI component libraries.
-**How do I test file upload?** `userEvent.upload` in RTL; a real file input flow in Playwright.
-**Do both forms share the schema?** Yes — one Zod/Yup schema applied to both.
+
+### Store only the latest submission?
+
+No — keep a history and show all as cards.
+
+### Are Tailwind / icon libraries allowed?
+
+Yes — they are not UI component libraries.
+
+### How do I test file upload?
+
+`userEvent.upload` in RTL; a real file input flow in Playwright.
+
+### Do both forms share the schema?
+
+Yes — one Zod/Yup schema applied to both.
