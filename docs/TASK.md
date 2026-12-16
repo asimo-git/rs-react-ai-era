@@ -1,7 +1,7 @@
 # Task 4 — Data Queries (AI era)
 
-> Part of the revised React core. See the program rationale in
-> [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> Part of the revised React program. See the program rationale in [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+
 > **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`queries`** branch, and create your working branch from there.
 
 ## 🧠 What you'll build
@@ -28,9 +28,9 @@ fine for learning). PokeAPI or any key-free API works. **No backend** — the fo
 ## 🤖 Working with AI (required)
 
 The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
-This starter ships the coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the
-reading for each decision in `docs/`.
+See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). This starter ships the
+coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision
+in `docs/` — the assistant follows those rules and keeps the decision log with you.
 
 **Decision points for this task:**
 
@@ -101,6 +101,14 @@ reading for each decision in `docs/`.
 
 ## FAQ
 
-**RTK Query or TanStack Query?** Match your state library (Redux→RTK Query, Zustand→TanStack Query). Justify in `CHANGELOG.md`.
-**Invalidate vs refetch?** Refetch re-requests the current query; invalidate clears the cache so the next access refetches.
-**Can I use TanStack Query / Redux DevTools?** Yes — they aren't UI libraries.
+### RTK Query or TanStack Query?
+
+Match your state library (Redux→RTK Query, Zustand→TanStack Query). Justify in `CHANGELOG.md`.
+
+### Invalidate vs refetch?
+
+Refetch re-requests the current query; invalidate clears the cache so the next access refetches.
+
+### Can I use TanStack Query / Redux DevTools?
+
+Yes — they aren't UI libraries.
