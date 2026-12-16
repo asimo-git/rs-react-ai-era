@@ -1,9 +1,11 @@
 # Task 7 — Performance (AI era)
 
-> Part of the revised React program. See the rationale in
-> [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> Part of the revised React program. See the rationale in [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+
 > **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`performance`** branch, and create your working branch from there.
+
 > This task is **profiling-focused** and starts from a **provided unoptimized app** (not a fresh scaffold).
+
 > It is the one core task **without Playwright** — the focus is measurement and memoization.
 
 ## 🧠 What you'll build
@@ -13,7 +15,7 @@ already implemented; your job is to **profile** it with the React DevTools Profi
 apply React optimization techniques, and **measure the improvement** — documenting before/after in a
 `PERFORMANCE.md` report.
 
-**This branch is the starter:** the unoptimized app is already in `src/`. `pnpm install` also downloads the
+This branch is the starter: the unoptimized app is already in `src/`. `pnpm install` also downloads the
 CO₂ dataset (~90 MB) into `public/data/` (re-run with `pnpm data` if it failed); then `pnpm dev`.
 
 ## 🎯 Skills / Learning objectives
@@ -25,15 +27,15 @@ CO₂ dataset (~90 MB) into `public/data/` (re-run with `pnpm data` if it failed
 
 ## 📖 Required theory
 
-- [Profiling Workflow Guide](./profiling-workflow-guide.md)
+- [Profiling Workflow Guide](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/task-7-profiling-workflow-guide.md)
 - [React DevTools Profiler](https://react.dev/learn/react-developer-tools)
 
 ## 🤖 Working with AI (required)
 
 The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
-This starter ships the coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the
-reading for each decision in `docs/`.
+See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). This starter ships the
+coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision
+in `docs/` — the assistant follows those rules and keeps the decision log with you.
 
 **Decision points for this task:**
 
@@ -55,9 +57,11 @@ reading for each decision in `docs/`.
 
 ### Phase 2: Apply optimizations (**70 points**)
 
-- `useMemo` for computed values — **12** · `useCallback` for handlers — **12** · `React.memo` to cut
-  unnecessary re-renders — **12** · correct **keys** for all lists/tables — **12** · **virtualization** for
-  the large list — **22**.
+- `useMemo` for computed values: **+12**
+- `useCallback` for handlers: **+12**
+- `React.memo` to cut unnecessary re-renders: **+12**
+- Correct **keys** for all lists/tables: **+12**
+- **Virtualization** for the large list: **+22**
 
 ### Phase 3: Final profiling / comparison (**15 points**)
 
@@ -79,7 +83,18 @@ reading for each decision in `docs/`.
 
 ## FAQ
 
-**Why no Playwright here?** This task is about profiling and memoization, not end-to-end behavior.
-**Can I use a virtualization library?** Yes — `react-window`, `react-virtualized`, or your own.
-**Dev or production profiling?** Dev mode — the Profiler works out of the box and shows full component names and render reasons. Absolute timings are inflated compared to production, so compare before/after measured under the same conditions.
-**Should I memoize everything?** No — only where the profiler shows a real cost; over-memoizing can hurt.
+### Why no Playwright here?
+
+This task is about profiling and memoization, not end-to-end behavior.
+
+### Can I use a virtualization library?
+
+Yes — `react-window`, `react-virtualized`, or your own.
+
+### Dev or production profiling?
+
+Dev mode — the Profiler works out of the box and shows full component names and render reasons. Absolute timings are inflated compared to production, so compare before/after measured under the same conditions.
+
+### Should I memoize everything?
+
+No — only where the profiler shows a real cost; over-memoizing can hurt.
