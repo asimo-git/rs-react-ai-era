@@ -1,7 +1,7 @@
 # Task 5 — Advanced Hooks & Patterns (AI era)
 
-> Part of the revised React core. See the program rationale in
-> [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+> Part of the revised React program. See the program rationale in [`react/.instructions/AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
+
 > **Starter:** use your repository created from the [rs-react-setup](https://github.com/rolling-scopes-school/rs-react-setup) template (see [Repository requirements](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/tasks/README.md#repository-requirements)), switch to its **`advanced-hooks`** branch, and create your working branch from there.
 
 ## 🧠 What you'll build
@@ -28,16 +28,16 @@ hooks** and **composition patterns** — designing clean, accessible, reusable c
 
 ## 📖 Required theory
 
-- [Advanced Hooks & Patterns](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/advanced-hooks) — advanced hooks, custom hooks, compound components, render props
-- [Portals](https://github.com/rolling-scopes-school/tasks/tree/master/react/modules/portals) — for the modal/popover
+- [Advanced Hooks & Patterns](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/advanced-hooks/README.md) — advanced hooks, custom hooks, compound components, render props
+- [Portals](https://github.com/rolling-scopes-school/tasks/blob/master/react/modules/portals/README.md) — for the modal/popover
 - [Playwright](https://playwright.dev/docs/intro) — end-to-end testing.
 
 ## 🤖 Working with AI (required)
 
 The AI **coaches, you decide**. Keep a mandatory **`CHANGELOG.md`** (per-session steps + justified decisions).
-See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md).
-This starter ships the coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the
-reading for each decision in `docs/`.
+See the full protocol in [`AI_ERA_PROGRAM.md`](https://github.com/rolling-scopes-school/tasks/blob/master/react/.instructions/AI_ERA_PROGRAM.md). This starter ships the
+coaching harness (`AGENTS.md` + mirrors for each assistant, `CHANGELOG.md`) and the reading for each decision
+in `docs/` — the assistant follows those rules and keeps the decision log with you.
 
 **Decision points for this task:**
 
@@ -109,6 +109,14 @@ reading for each decision in `docs/`.
 
 ## FAQ
 
-**Why no memoization?** It's covered thoroughly in the Performance task; this task is about hook mechanics and API design.
-**Is `useSyncExternalStore` required?** No — it's a bonus (e.g., a toast store). Render props are for comprehension only.
-**How do I test focus/keyboard?** Use `userEvent` (tab, arrow keys, escape) and assert focus/roles with RTL.
+### Why no memoization?
+
+It's covered thoroughly in the Performance task; this task is about hook mechanics and API design.
+
+### Is `useSyncExternalStore` required?
+
+No — it's a bonus (e.g., a toast store). Render props are for comprehension only.
+
+### How do I test focus/keyboard?
+
+Use `userEvent` (tab, arrow keys, escape) and assert focus/roles with RTL.
