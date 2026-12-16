@@ -11,7 +11,6 @@ on:
       - 'queries_*'
       - 'advanced-hooks_*'
       - 'forms_*'
-      - 'performance_*'
 
 # The deployment replaces the entire site, so serialize the read, update, and publish.
 concurrency:
@@ -42,7 +41,7 @@ jobs:
         run: |
           module="${BRANCH%%_*}"
           case "$module" in
-            functional-components|routing|state-management|queries|advanced-hooks|forms|performance)
+            functional-components|routing|state-management|queries|advanced-hooks|forms)
               echo "name=$module" >> "$GITHUB_OUTPUT"
               ;;
             *) exit 1 ;;

@@ -17,6 +17,7 @@ and an AI coaching harness: you build the app **with an AI assistant coaching yo
 | `queries`               | Task 4 — Data Queries                           |
 | `advanced-hooks`        | Task 5 — Advanced Hooks & Patterns              |
 | `forms`                 | Task 6 — Forms                                  |
+| `performance`           | Task 7 — Performance Optimization               |
 | `nextjs-ssr-ssg`        | Task 8 — Next.js SSR / SSG                      |
 
 On every module branch:
