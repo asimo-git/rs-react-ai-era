@@ -1,37 +1,9 @@
 import { redirect, type LoaderFunctionArgs } from 'react-router';
 import { parsePage, parseSearch } from '../../utils/helpers';
+import type { CharactersResponse, CharactersResult, DetailsResult } from './types';
+import { isCharacter, isCharactersResponse } from '../../utils/validators';
 
 const BASE_URL = 'https://rickandmortyapi.com/api/character';
-
-export interface Character {
-  id: number;
-  name: string;
-  status: string;
-  species: string;
-  image: string;
-  gender: string;
-  location: {
-    name: string;
-  };
-}
-
-export interface CharactersResponse {
-  info: { count: number; pages: number; next: string | null; prev: string | null };
-  results: Character[];
-}
-
-export interface CharactersResult {
-  page: number;
-  search: string;
-  items: Character[];
-  totalPages: number;
-  error?: string;
-}
-
-export interface DetailsResult {
-  character: Character | null;
-  error?: string;
-}
 
 export async function catalogLoader({ request }: LoaderFunctionArgs): Promise<CharactersResult> {
   const url = new URL(request.url);
@@ -89,23 +61,6 @@ async function fetchCharacters(
   return data;
 }
 
-function isCharactersResponse(value: unknown): value is CharactersResponse {
-  if (typeof value !== 'object' || value === null) return false;
-  const { info, results } = value as { info?: unknown; results?: unknown };
-  return (
-    typeof info === 'object' &&
-    info !== null &&
-    typeof (info as { pages?: unknown }).pages === 'number' &&
-    Array.isArray(results) &&
-    results.every(
-      (item) =>
-        typeof item.id === 'number' &&
-        typeof item.name === 'string' &&
-        typeof item.image === 'string',
-    )
-  );
-}
-
 export function detailLoader({ params, request }: LoaderFunctionArgs) {
   return { result: fetchCharacter(params.id, request.signal) };
 }
@@ -129,22 +84,4 @@ async function fetchCharacter(id: string | undefined, signal: AbortSignal): Prom
       error: error instanceof Error ? error.message : 'Failed to load character',
     };
   }
-}
-
-function isCharacter(value: unknown): value is Character {
-  if (typeof value !== 'object' || value === null) return false;
-  const c = value as Record<string, unknown>;
-
-  if (typeof c.location !== 'object' || c.location === null) return false;
-  if (!('name' in c.location)) return false;
-
-  return (
-    typeof c.id === 'number' &&
-    typeof c.name === 'string' &&
-    typeof c.status === 'string' &&
-    typeof c.species === 'string' &&
-    typeof c.image === 'string' &&
-    typeof c.gender === 'string' &&
-    typeof c.location.name === 'string'
-  );
 }

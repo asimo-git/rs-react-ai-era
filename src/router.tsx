@@ -8,7 +8,7 @@ import { catalogLoader, detailLoader } from './pages/CatalogPage/catalogApi';
 import { ErrorPage } from './pages/ErrorPage/ErrorPage';
 import { CatalogHydrateFallback } from './pages/CatalogPage/CatalogHydrateFallback';
 
-export const router = createBrowserRouter([
+export const routes = [
   {
     element: <Layout />,
     children: [
@@ -35,4 +35,6 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+];
+
+export const router = createBrowserRouter(routes);
