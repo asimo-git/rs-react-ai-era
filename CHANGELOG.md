@@ -110,3 +110,14 @@
 - **Concepts explained:** Landmarks and `nav`, opening links in a new tab and accessibility.
 - **Skills used:** /review
 - **TODO:** None for this page.
+
+## 2026-12-17 — Unit tests
+
+- **Did:** Extracted `routes` from `router.tsx` for testing; wrote route-tree tests with mocked pages and loaders. Wrote loader tests with a stubbed `fetch` (page normalization and redirects, empty search, API errors, malformed response, detail not found) and component tests for `Pagination`, `Details`, `CatalogPage`, `CharactersList`, `SearchBar`, `CatalogHydrateFallback`, `AboutPage`, `ErrorPage` and `NotFoundPage` through a memory router with stub loaders; moved the interfaces into a types file. Replaced the mocked `useCatalogLoading` with a real router and a loader held by a gate, and added tests for the hook itself. Coverage: 86.95% statements, 78.07% branches.
+- **Options considered:** Mocked components vs real components with a mocked network vs a mix; stubbing `fetch` vs MSW; tests next to the source vs a `tests` folder.
+- **Decision & justification:** A mix. The router test only checks path → expected page and stays small, because the mocks live only there; pages are tested as real components through what the user sees and does, so refactoring components does not break the router test and a broken router is not masked by page behavior. MSW is not needed: there are only two endpoints.
+- **Decision & justification (test location):** Tests live in a `tests` folder inside `CatalogPage`: with many files, the page folder stays cleaner. Justification still owed for why `Layout`, router and the other pages' tests stay next to the source.
+- **Decision & justification (coverage):** Not every branch is covered on purpose: the goal is to meet the coverage threshold (80% statements), not to cover all logic.
+- **Concepts explained:** `createMemoryRouter`, `RouterProvider`, what mocks hide, how to tell whether a test can actually fail, holding a loader to observe loading states.
+- **Skills used:** /review
+- **TODO:** Optionally cover the unchanged-search submit, the next arrow and the page window helper; check the About course link `href` in the test.

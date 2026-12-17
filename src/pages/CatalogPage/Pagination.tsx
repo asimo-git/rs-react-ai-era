@@ -1,6 +1,6 @@
 import { Link, useLoaderData, useLocation } from 'react-router';
-import type { CharactersResult } from './catalogApi';
 import { getPageItems } from '../../utils/helpers';
+import type { CharactersResult } from './types';
 
 export function Pagination() {
   const { page, totalPages, error } = useLoaderData<CharactersResult>();

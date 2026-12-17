@@ -1,7 +1,7 @@
 import { Form, useLoaderData, useSearchParams } from 'react-router';
 import { useCatalogLoading } from '../../hooks/useCatalogLoading';
-import type { CharactersResult } from './catalogApi';
 import { parsePage, parseSearch } from '../../utils/helpers';
+import type { CharactersResult } from './types';
 
 export function SearchBar() {
   const [searchParams] = useSearchParams();

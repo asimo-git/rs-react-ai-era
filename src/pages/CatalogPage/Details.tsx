@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { Await, Link, useLoaderData, useLocation, useParams } from 'react-router';
-import type { DetailsResult, detailLoader } from './catalogApi';
+import type { DetailsResult } from './types';
+import type { detailLoader } from './catalogApi';
 
 export function Details() {
   const { result } = useLoaderData<typeof detailLoader>();

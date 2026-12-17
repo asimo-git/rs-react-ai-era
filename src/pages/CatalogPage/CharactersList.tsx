@@ -1,6 +1,6 @@
 import { Link, useLoaderData, useLocation } from 'react-router';
-import type { CharactersResult } from './catalogApi';
 import { useCatalogLoading } from '../../hooks/useCatalogLoading';
+import type { CharactersResult } from './types';
 
 export function CharactersList() {
   const { items, error } = useLoaderData<CharactersResult>();
