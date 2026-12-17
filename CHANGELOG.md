@@ -101,3 +101,12 @@
 - **Decision & justification:** A. In B and C every consumer would have to wait for the promise itself (`Pagination` needs `totalPages`, `SearchBar` needs `error`), the redirect to the last page can only happen after the response, and there would be either no indicator or a separate skeleton, while I want to stay with minimal code. Having both loader styles (details use a promise, catalog awaits) is also fine for a learning project.
 - **Concepts explained:** `HydrateFallback` vs `useNavigation` (initial load vs later navigations).
 - **TODO:** Check the first-load behavior manually (header visible, no layout jump).
+
+## 2026-12-17 — About page
+
+- **Did:** Built the About page with author info, an about text, a skills list and links (portfolio, RS School React course); content is kept in constants at the top of the file. Fixed the apostrophe, removed the extra `nav` landmark around the links, added a new-tab note to the list label, set image dimensions and removed a duplicated skill.
+- **Options considered:** None; there is no decision point for this page in the task.
+- **Decision & justification:** n/a by design — no decision gate applies to static content.
+- **Concepts explained:** Landmarks and `nav`, opening links in a new tab and accessibility.
+- **Skills used:** /review
+- **TODO:** None for this page.
