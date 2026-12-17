@@ -121,3 +121,13 @@
 - **Concepts explained:** `createMemoryRouter`, `RouterProvider`, what mocks hide, how to tell whether a test can actually fail, holding a loader to observe loading states.
 - **Skills used:** /review
 - **TODO:** Optionally cover the unchanged-search submit, the next arrow and the page window helper; check the About course link `href` in the test.
+
+## 2026-12-17 — E2E tests: structure, search, pagination, details and 404
+
+- **Did:** Wrote a mock API helper (`page.route`, deterministic dataset of 60 characters, 404 for empty results as in the real API) and E2E specs for search, pagination, details (open, close, direct link, unknown character) and the 404 page; removed the example smoke spec. Files: `details.spec.ts`, `not-found.spec.ts`, `pagination.spec.ts`, `search.spec.ts`, `mock-api.ts`.
+- **Options considered:** Real API vs mocked API in E2E; page-object helpers vs inline selectors; one spec file per scenario vs one big file; which journeys to cover.
+- **Decision & justification (structure):** One spec file per scenario, with a shared mock helper; the scenarios themselves are listed in the task, so there is nothing to choose there.
+- **Decision & justification (mocked API):** Mocked: tests crashed because of too frequent requests to the real API. I should not test the server, that is not my responsibility; if it breaks the contract, the app shows a readable error, which is covered by unit tests of the loaders.
+- **Concepts explained:** `page.route`, auto-waiting, strict mode, `aria-disabled` and actionability, why `toBeHidden` passes for missing elements.
+- **Skills used:** /review
+- **TODO:** Run `pnpm e2e` against the built app and report the result; optionally check page content in pagination, the details panel next to the list, and page preserved in the details links.
