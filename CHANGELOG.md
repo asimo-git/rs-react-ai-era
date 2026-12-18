@@ -131,3 +131,13 @@
 - **Concepts explained:** `page.route`, auto-waiting, strict mode, `aria-disabled` and actionability, why `toBeHidden` passes for missing elements.
 - **Skills used:** /review
 - **TODO:** Run `pnpm e2e` against the built app and report the result; optionally check page content in pagination, the details panel next to the list, and page preserved in the details links.
+
+## 2026-12-18 — Deployment
+
+- **Did:** Deployed the app to Vercel; added `vercel.json` with a rewrite of all routes to `index.html` (SPA fallback), so direct visits to nested URLs and reloads work.
+- **Options considered:** Not a decision point in the task; the task only requires a deployed app with the SPA fallback.
+- **Decision & justification:** Vercel, with the documented rewrite for Vite SPAs.
+- **Concepts explained:** SPA fallback; static files are resolved before rewrites.
+- **TODO:** Check direct visits to `/about`, an unknown route and `/details/1?page=2` on the live URL; add the live link to the PR description.
+
+> **2026-12-18 — Note:** `CHANGELOG.md` was edited outside this session (`2026-12-18 — Deployment` entry added while `vercel.json` is currently empty on disk).
