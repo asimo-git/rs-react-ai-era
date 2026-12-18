@@ -23,7 +23,6 @@ body {
 }
 
 header {
-  flex-wrap: wrap;
   padding: 1rem 1.5rem;
   border-bottom: 2px solid var(--color-green);
 }
@@ -103,20 +102,44 @@ section {
 
 .cards-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(150px, 200px), 1fr));
-  justify-content: center;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 1rem;
-  padding: 0;
 }
 
 .card {
-  justify-self: center;
   overflow: hidden;
   border-radius: 12px;
   background: var(--color-surface);
 }
 
+.card a {
+  text-decoration: none;
+}
+
+.card img,
+.details img,
+.image-fallback {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--color-bg);
+}
+
+.card img,
+.details img {
+  display: block;
+  object-fit: cover;
+}
+
+.image-fallback {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  color: var(--color-cyan);
+}
+
 .card p {
+  margin: 0.5rem;
   text-align: center;
 }
 
@@ -171,6 +194,7 @@ section {
 }
 
 .catalog {
+  position: relative;
   container-type: inline-size;
   display: flex;
   align-items: flex-start;
@@ -186,24 +210,16 @@ section {
   flex: 0 0 clamp(9rem, 38cqw, 24rem);
   position: sticky;
   top: 1rem;
-  animation: details-in 0.4s ease-out;
-}
-
-.details img {
-  width: 100%;
-}
-
-.details-card {
-  position: relative;
   min-height: 20rem;
   padding: 1rem;
   border-radius: 12px;
   background: var(--color-surface);
+  animation: details-in 0.4s ease-out;
 }
 
 .details-close {
   position: absolute;
-  top: 0;
+  top: 0.75rem;
   right: 0.75rem;
   text-decoration: none;
 }
@@ -239,6 +255,7 @@ section {
   border: 2px solid var(--color-green);
 }
 
+.cards-container,
 .links,
 .skills {
   padding: 0;

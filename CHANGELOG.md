@@ -141,3 +141,19 @@
 - **TODO:** Check direct visits to `/about`, an unknown route and `/details/1?page=2` on the live URL; add the live link to the PR description.
 
 > **2026-12-18 — Note:** `CHANGELOG.md` was edited outside this session (`2026-12-18 — Deployment` entry added while `vercel.json` is currently empty on disk).
+
+## 2026-12-18 — CSS polish and layout-shift prevention
+
+- **Did:** Reserved square image dimensions (`aspect-ratio: 1`) on character cards and details in `src/index.css` to prevent layout shift while loading; merged the unused `.details-card` styles into `.details`, simplified the grid rule (`minmax(150px, 1fr)`), removed redundant `header` flex-wrap, grouped list resets, and added `position: relative` to `.catalog`.
+- **Options considered:** Not a gated task requirement — styling was delegated to AI to keep focus on routing and tests.
+- **Decision & justification:** Student requested minimal CSS fixes in `src/index.css` to reserve image sizes and trim unused rules without spending time on styling.
+- **Concepts explained:** Layout shift prevention via `aspect-ratio: 1` and full-width grid items.
+- **TODO:** Choose an approach for broken-image fallback before implementing it in components.
+
+## 2026-12-18 — Broken-image fallback (`SafeImage`)
+
+- **Did:** Added `SafeImage` (`src/components/SafeImage.tsx`) with unit tests (`SafeImage.test.tsx`), wired it into `CharactersList` and `Details`, and added `.image-fallback` styles in `src/index.css` preserving `aspect-ratio: 1`.
+- **Options considered:** 1) `onError` swapping `src` to a fallback image/data-URI; 2) wrapper component with error state rendering a styled placeholder; 3) CSS-only without JS. Criteria: avoiding `onError` loops, resetting on `src` change, visual control/accessibility, and reuse across list and details.
+- **Decision & justification:** Option 2 (`SafeImage`): it does not loop, needs no extra image file, gives full control over the styled text placeholder, and keeps the square proportions.
+- **Concepts explained:** Tracking the failed `src` in state (`failedSrc === src`) so the fallback resets automatically when `src` changes without an effect; keeping `aria-hidden="true"` on decorative/redundant fallback text inside character links.
+- **TODO:** Commit, verify direct nested URLs on the live Vercel deploy, and open the PR into `routing`.

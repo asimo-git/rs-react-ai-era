@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { Await, Link, useLoaderData, useLocation, useParams } from 'react-router';
+import { SafeImage } from '../../components/SafeImage';
 import type { DetailsResult } from './types';
 import type { detailLoader } from './catalogApi';
 
@@ -22,7 +23,7 @@ export function Details() {
             return (
               <>
                 <h2>{character.name}</h2>
-                <img src={character.image} alt={character.name} />
+                <SafeImage src={character.image} alt={character.name} />
                 <p>
                   {character.status} · {character.species} · {character.gender}
                 </p>

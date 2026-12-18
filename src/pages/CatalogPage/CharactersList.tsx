@@ -1,5 +1,6 @@
 import { Link, useLoaderData, useLocation } from 'react-router';
 import { useCatalogLoading } from '../../hooks/useCatalogLoading';
+import { SafeImage } from '../../components/SafeImage';
 import type { CharactersResult } from './types';
 
 export function CharactersList() {
@@ -19,7 +20,7 @@ export function CharactersList() {
           {items.map((item) => (
             <li key={item.id} className="card">
               <Link to={{ pathname: `/details/${item.id}`, search: location.search }}>
-                <img src={item.image} alt="" />
+                <SafeImage src={item.image} alt="" />
                 <p>{item.name}</p>
               </Link>
             </li>
