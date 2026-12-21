@@ -157,3 +157,11 @@
 - **Decision & justification:** Option 2 (`SafeImage`): it does not loop, needs no extra image file, gives full control over the styled text placeholder, and keeps the square proportions.
 - **Concepts explained:** Tracking the failed `src` in state (`failedSrc === src`) so the fallback resets automatically when `src` changes without an effect; keeping `aria-hidden="true"` on decorative/redundant fallback text inside character links.
 - **TODO:** Commit, verify direct nested URLs on the live Vercel deploy, and open the PR into `routing`.
+
+## 2026-12-21 — Details polish and layout
+
+- **Did:** Details no longer show `unknown` values (status, species, gender); the info line is omitted when nothing is left. Added a `SafeImage` component for the details image. Adjusted styles so the pagination stays at the bottom of the screen.
+- **Options considered:** Showing the API values as they are vs hiding `unknown` ones.
+- **Decision & justification:** Hide `unknown` values: they carry no information for the user and make the panel look noisy.
+- **Concepts explained:** None.
+- **TODO:** Re-run `pnpm test`, `pnpm lint`, `pnpm format` and `pnpm e2e` after the change.

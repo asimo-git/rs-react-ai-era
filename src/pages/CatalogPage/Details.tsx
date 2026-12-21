@@ -20,13 +20,16 @@ export function Details() {
           {({ character, error }: DetailsResult) => {
             if (error) return <div role="alert">{error}</div>;
             if (!character) return <output>Character not found</output>;
+
+            const info = [character.status, character.species, character.gender]
+              .filter((value) => value.toLowerCase() !== 'unknown')
+              .join(' · ');
+
             return (
               <>
                 <h2>{character.name}</h2>
                 <SafeImage src={character.image} alt={character.name} />
-                <p>
-                  {character.status} · {character.species} · {character.gender}
-                </p>
+                {info && <p>{info}</p>}
 
                 <p>
                   <b>Location: </b>
