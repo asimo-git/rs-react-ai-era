@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@font-face {
+  font-family: 'Henny Penny';
+  src: url('./assets/fonts/henny-penny-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LXGW WenKai Mono TC';
+  src: url('./assets/fonts/lxgw-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #462525;
+  --color-accent: #882f2f;
+  --color-accentHover: #963b3b;
+  --color-cardBtn: #7f1d1d;
+  --color-activeBtn: #f97316;
+
+  --font-title: 'Henny Penny', cursive;
+  --font-body: 'LXGW WenKai Mono TC', monospace;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-background: #462525;
+  --color-foreground: #ffffff;
+}
+
+body {
+  color: var(--color-foreground);
+  background: var(--color-background);
+  font-family: var(--font-body);
+}
+
+.btn {
+  @apply bg-accent text-white px-4 py-2 rounded-md transition-all duration-300 hover:bg-accentHover active:scale-95;
+}
+
+.btn:disabled {
+  @apply bg-gray-400 text-gray-700 cursor-not-allowed;
+}
+
+.btn-card {
+  @apply bg-cardBtn;
+}
+
+.btn-in-cart {
+  @apply bg-activeBtn;
+}
