@@ -34,3 +34,21 @@
 - **Concepts explained:** The difference between saving on first visit and saving only a manual choice.
 - **TODO:** Confirm tests and lint pass; decide whether the first-visit save is intended; cart icon path, cart button accessible name, button hover styles.
 - **Skills used:** /review
+
+## 2026-12-22 — Product list markup review
+
+- **Did:** Student wrote the product list markup (`ProductCard`, `CardButtonBar`) with a placeholder instead of cart state; review done.
+- **Options considered:** None at this step; cart item shape is still open.
+- **Decision & justification:** Unresolved (not student's call) — markup-only step, no design decision to record yet.
+- **Concepts explained:** Visual hiding vs. accessibility tree; toggle button naming.
+- **TODO:** Accessible name of the cart toggle; disclosure pattern for the price; contrast check; `alt` text; reduced motion; list semantics; asset paths for deployment; cart item shape.
+- **Skills used:** /review, /a11y-review
+
+## 2026-12-22 — Markup accessibility fixes
+
+- **Did:** Student made the cart toggle name include its visible text, hid the collapsed price block from assistive tech, marked the image decorative, added reduced-motion variants, and passed `id` to `CardButtonBar`.
+- **Options considered:** Toggle state via `aria-pressed` vs state in the button text; reading: ARIA button and disclosure patterns.
+- **Decision & justification:** State carried by the visible button text with a visually hidden product name; justification in student's words still owed.
+- **Concepts explained:** Label in name; visual vs accessibility-tree hiding.
+- **TODO:** Link the price button to its panel; check hover colours on state buttons; asset paths for deployment; header cart button name; cart item shape.
+- **Skills used:** /review, /a11y-review

@@ -1,4 +1,6 @@
 import Header from './components/Header';
+import { ProductCard } from './components/ProductCard';
+import { products } from './data';
 
 /**
  * Placeholder starting point.
@@ -12,7 +14,11 @@ export function App() {
   return (
     <>
       <Header />
-      <main></main>
+      <main className="w-full flex justify-evenly gap-5 flex-wrap p-5">
+        {products.map((product) => (
+          <ProductCard key={product.id} productInfo={product} />
+        ))}
+      </main>
     </>
   );
 }
