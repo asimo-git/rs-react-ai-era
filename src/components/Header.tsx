@@ -10,8 +10,9 @@ export default function Header() {
       <h1 className="font-title text-4xl">Magic Mini-shop</h1>
       <div className="flex gap-1 items-center">
         <button
+          type="button"
           className="btn relative"
-          onClick={() => console.log('cart')}
+          popoverTarget="cart-flyout"
           aria-label={`Cart, ${itemsCount} ${itemsCount === 1 ? 'item' : 'items'}`}
         >
           <img src={cartIcon} alt="" width={30} height={30} />{' '}

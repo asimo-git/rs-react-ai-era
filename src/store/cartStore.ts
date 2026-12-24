@@ -57,5 +57,8 @@ export const useCartStore = create<CartState>()(
   ),
 );
 
+export const selectCartItemsCount = ({ items }: CartState) =>
+  products.reduce((sum, { id }) => sum + (items[id] ?? 0), 0);
+
 export const selectTotalPrice = ({ items }: CartState) =>
   products.reduce((sum, { id, price }) => sum + price * (items[id] ?? 0), 0);

@@ -1,3 +1,4 @@
+import { CartFlyout } from './components/CartFlyout';
 import Header from './components/Header';
 import { ProductCard } from './components/ProductCard';
 import { products } from './data';
@@ -19,6 +20,7 @@ export function App() {
           <ProductCard key={product.id} productInfo={product} />
         ))}
       </main>
+      <CartFlyout id="cart-flyout" />
     </>
   );
 }

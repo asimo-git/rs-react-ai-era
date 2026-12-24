@@ -88,3 +88,20 @@
 - **Concepts explained:** Primitive selectors; stable element positions with conditional siblings.
 - **TODO:** Decide whether `focus()` via ref is acceptable under the DOM rule; announce removal; upper bound for quantity; tests for rehydration and selectors; move `useCardCart` to utils; flyout summary.
 - **Skills used:** /review
+
+## 2026-12-24 — Cart flyout
+
+- **Did:** `CartFlyout` (native `popover="auto"` on a `<dialog>`, opened from the header via `popoverTarget`) shows line items, item count (pieces) and total; `selectCartItemsCount` restored.
+- **Options considered:** Not discussed (declarative popover vs state-driven open/close).
+- **Decision & justification:** Native popover attributes, so no DOM manipulation in code. Justification in the student's words still owed. The task text (Feature 4) requires "item count and totals" without defining the count, so the flyout shows pieces and the header badge shows distinct products.
+- **Concepts explained:** Declarative popover invoker; jsdom limitation for popover tests.
+- **TODO:** Share the flyout id between header and app; flyout tests (content via RTL, opening via Playwright).
+- **Skills used:** /review
+
+## 2026-12-24 — Router decision (open)
+
+- **Did:** Nothing implemented; the app has a single view and the flyout sits outside the product list.
+- **Options considered:** React Router, TanStack Router, or no router; criterion: what "persists across navigation" (Features 4 and 9) actually requires. Reading: `docs/router.md`.
+- **Decision & justification:** Unresolved (not student's call) — the task text does not define which pages or navigation are required; the student asked the curators and has no answer yet.
+- **Concepts explained:** None.
+- **TODO:** Record the student's interpretation and its justification; name the E2E spec accordingly.
