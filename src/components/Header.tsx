@@ -1,8 +1,9 @@
 import { ThemeSwitch } from '../theme/ThemeSwitch';
 import cartIcon from '../assets/cart.svg';
+import { useCartStore } from '../store/cartStore';
 
 export default function Header() {
-  const itemsCount = 1;
+  const itemsCount = useCartStore((state) => Object.keys(state.items).length);
 
   return (
     <header className="sticky top-0 z-10 bg-background shadow-md w-full flex justify-between gap-2 items-center p-4">

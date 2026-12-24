@@ -11,15 +11,16 @@ export function ProductCard({ productInfo }: { productInfo: Product }) {
         <div>
           <h2 className="text-2xl font-semibold">{productInfo.name}</h2>
           <p className="grow mt-2">{productInfo.description}</p>
+          <p className="grow mt-5">
+            <span className="font-semibold">Price:</span>
+            <span className=" text-sm">
+              {' '}
+              {productInfo.price} $ + {productInfo.textPrice}
+            </span>
+          </p>
         </div>
-        <CardButtonBar
-          productInfo={{
-            id: productInfo.id,
-            name: productInfo.name,
-            price: productInfo.price,
-            textPrice: productInfo.textPrice,
-          }}
-        />
+
+        <CardButtonBar id={productInfo.id} name={productInfo.name} />
       </div>
     </article>
   );

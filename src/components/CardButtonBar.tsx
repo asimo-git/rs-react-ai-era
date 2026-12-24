@@ -1,41 +1,48 @@
-import { useState } from 'react';
 import type { Product } from '../utils/interfaces';
+import { useCardCart } from '../hooks/useCardCart';
 
-export function CardButtonBar({
-  productInfo,
-}: {
-  productInfo: Pick<Product, 'name' | 'price' | 'textPrice' | 'id'>;
-}) {
-  const [showPrice, setShowPrice] = useState(false);
-  const itemInCart = true;
+export function CardButtonBar({ id, name }: { id: Product['id']; name: string }) {
+  const { quantity, mainButtonRef, add, decrease, remove } = useCardCart(id);
+  const inCart = quantity > 0;
 
   return (
-    <div>
+    <fieldset
+      aria-label={`Cart, ${name}`}
+      className="flex shrink-0 h-10 w-40 min-w-0 items-center justify-between gap-1"
+    >
+      {inCart && (
+        <>
+          <button
+            type="button"
+            className="btn btn-card h-full w-10 px-0"
+            aria-label={`Decrease quantity of ${name}`}
+            onClick={decrease}
+          >
+            −
+          </button>
+          <span className="font-semibold">{quantity}</span>
+        </>
+      )}
       <button
+        ref={mainButtonRef}
         type="button"
-        className="btn btn-card my-2 w-40"
-        onClick={() => setShowPrice((prev) => !prev)}
-        aria-expanded={showPrice}
+        className={`btn btn-card h-full transition-colors! ${inCart ? 'w-10 px-0' : 'w-full'}`}
+        aria-label={inCart ? `Increase quantity of ${name}` : `Add to cart, ${name}`}
+        onClick={add}
       >
-        {showPrice ? `${productInfo.price} Mana` : 'Show price'}
-        <span className="sr-only">, {productInfo.name}</span>
+        {inCart ? '+' : 'Add to cart'}
       </button>
-      <div
-        className={`overflow-hidden motion-safe:transition-all motion-safe:duration-1000 ease-in-out ${
-          showPrice ? 'visible max-h-20 opacity-100' : 'invisible max-h-0 opacity-0'
-        }`}
-      >
-        <div className="pb-2 rounded-md shadow-sm text-sm">Price: {productInfo.textPrice}</div>
-      </div>
-      <button
-        type="button"
-        className={`btn w-40 ${itemInCart ? 'btn-in-cart' : 'btn-card'}`}
-        // onClick={toggleCartItem}
-      >
-        {itemInCart ? 'In the cart' : 'Add to cart'}
-        <span className="sr-only">, {productInfo.name}</span>
-        {itemInCart && <span aria-hidden="true"> ✓</span>}
-      </button>
-    </div>
+      {inCart && (
+        <button
+          type="button"
+          className="h-full w-10 cursor-pointer text-xl text-red-600"
+          aria-label={`Remove ${name} from cart`}
+          onClick={remove}
+        >
+          ✕
+        </button>
+      )}
+      <output className="sr-only">{inCart && `${name} in cart: ${quantity}`}</output>
+    </fieldset>
   );
 }

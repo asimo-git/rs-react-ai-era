@@ -52,3 +52,39 @@
 - **Concepts explained:** Label in name; visual vs accessibility-tree hiding.
 - **TODO:** Link the price button to its panel; check hover colours on state buttons; asset paths for deployment; header cart button name; cart item shape.
 - **Skills used:** /review, /a11y-review
+
+## 2026-12-23 — Cart store shape
+
+- **Did:** Reworked `ProductCard` and `CardButtonBar` (quantity controls, live status, placeholder local state); store not written yet.
+- **Options considered:** Cart item as id + quantity vs product copy; items as array vs object keyed by id; product list in a module vs in the store. Criteria: derived values, persisted data, add/decrease/zero handling, per-card subscription, store testing, types. Reading: `docs/state-management.md`, Zustand docs (updating state, TypeScript, testing).
+- **Decision & justification:** A (id + quantity): "product data isn't duplicated, so prices and names in the cart never go stale". D (object by id): "items are found, updated and removed by key without searching, and duplicates are impossible". E (products in a plain module): "products don't change while the app runs, so the store has no reason to manage them". Totals and count are selectors over `items` and module prices; `localStorage` holds only ids and quantities; tests call actions via `getState()` and reset `items` and `localStorage` before each test.
+- **Concepts explained:** Primitive selectors and re-renders; focus after removing an element.
+- **TODO:** Decide `decrease` vs `remove` semantics; item order; validating persisted data; focus after removal; pass `id` to `CardButtonBar`.
+- **Skills used:** /options
+
+## 2026-12-24 — Cart store implementation
+
+- **Did:** Student wrote `useCartStore` (Zustand + `persist`, `partialize` to `items`) with `addItem`, `decreaseItem`, `removeItem`, and `selectCount` / `selectTotal` selectors over the product module.
+- **Options considered:** See "Cart store shape" entry; persistence via `persist` middleware.
+- **Decision & justification:** Store holds only ids and quantities, "so that name and price are always taken from the current product list"; derived values are selectors; persistence via `persist`, as chosen earlier.
+- **Concepts explained:** Persisted state is not validated by types; selectors returning primitives.
+- **TODO:** Validation of rehydrated data; `version`/`migrate`; testing selectors independently of the real catalog; reset store and `localStorage` between tests; connect `CardButtonBar` to the store.
+- **Skills used:** /review
+
+## 2026-12-24 — Validation of persisted cart data
+
+- **Did:** Student added rehydration validation to the cart store: `parseItems` with type guards, `merge` that keeps only known product ids with positive integer quantities, and `version: 1` with `migrate` that resets the cart.
+- **Options considered:** Trusting persisted data vs validating on load; keeping or migrating old data on version change. Reading: Zustand persist docs (`merge`, `version`, `migrate`).
+- **Decision & justification:** Validate on rehydration because "invalid ids and values are filtered out in merge"; on a version change the cart is reset to empty ("let it reset the cart on change").
+- **Concepts explained:** Persisted data is `unknown` at runtime, so types do not protect it; `isInteger` vs `isSafeInteger`.
+- **TODO:** Upper bound for quantity; verify behaviour with broken JSON and blocked storage; test `parseItems` via rehydration; decide how to test selectors independently of the real catalog; connect `CardButtonBar` to the store.
+- **Skills used:** /review
+
+## 2026-12-24 — Connecting the store to the UI
+
+- **Did:** Switched quantity validation to `Number.isSafeInteger`; removed `selectCount`; header badge shows the number of distinct products in the cart; `CardButtonBar` now reads and updates the cart through `useCardCart` (per-item selector, add/decrease/remove, focus return to the main button after removal).
+- **Options considered:** Count of distinct products vs total quantity in the header; where to handle removal at quantity 1 (store vs hook).
+- **Decision & justification:** Header counts distinct products ("the header shows the number of items, not pieces"). Focus returns to the main button after removal via `ref.current?.focus()`: it changes no DOM structure, content or attributes, so it is not direct DOM manipulation under the task rules.
+- **Concepts explained:** Primitive selectors; stable element positions with conditional siblings.
+- **TODO:** Decide whether `focus()` via ref is acceptable under the DOM rule; announce removal; upper bound for quantity; tests for rehydration and selectors; move `useCardCart` to utils; flyout summary.
+- **Skills used:** /review
