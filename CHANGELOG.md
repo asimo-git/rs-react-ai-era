@@ -105,3 +105,46 @@
 - **Decision & justification:** Unresolved (not student's call) — the task text does not define which pages or navigation are required; the student asked the curators and has no answer yet.
 - **Concepts explained:** None.
 - **TODO:** Record the student's interpretation and its justification; name the E2E spec accordingly.
+
+## 2026-12-25 — Cart store unit tests
+
+- **Did:** Student wrote Vitest tests for `useCartStore`: actions (add, decrease, delete at zero, remove one product), selectors (empty cart, count and total) and persistence (only `items` saved, unknown ids skipped, invalid quantities skipped via rehydration).
+- **Options considered:** Testing the store through `getState()` without rendering; resetting `items` and `localStorage` before each test. Reading: Zustand testing guide.
+- **Decision & justification:** Store logic is tested without rendering by calling actions directly and rehydrating from `localStorage`, as decided earlier ("the store can be tested without rendering"). Expected totals are computed from catalog prices, not hardcoded.
+- **Concepts explained:** Rehydration in tests; order of reset steps with `persist`.
+- **TODO:** Tests for `Number.MAX_SAFE_INTEGER + 1`, version mismatch, non-object `items`, missing-id decrease/remove; component tests, theme context tests, flyout content test; check overall coverage with `pnpm coverage`.
+
+## 2026-12-25 — Theme context unit tests
+
+- **Did:** Student wrote Vitest + RTL tests for the theme: initial value (system dark, default light, saved theme preferred, invalid saved value ignored) and toggling (switch state, `data-theme` on `<html>`, `localStorage`).
+- **Options considered:** Testing the theme through the rendered switch by role vs testing the context value directly.
+- **Decision & justification:** Tests go through the rendered switch and assert user-visible state, matching the earlier choice to test behaviour rather than implementation. Justification in the student's words still owed.
+- **Concepts explained:** Stubbing `matchMedia`; test isolation for global DOM state.
+- **TODO:** Run `pnpm coverage`; component tests for card buttons and flyout; optional storage-error test.
+
+## 2026-12-25 — Component test planning
+
+- **Did:** Coverage run: 92.63% statements, 73.21% branches, threshold met; reviewed which branches are only executed by the smoke render. Listed behaviours worth testing for `CardButtonBar` and `CartFlyout` as Given/When/Then.
+- **Options considered:** Behaviour through the real store vs mocking the store; unit tests (RTL) vs Playwright for popover opening.
+- **Decision & justification:** Pending the student's choice of the first three tests.
+- **Concepts explained:** Executed code vs verified behaviour; jsdom limits for the Popover API.
+- **TODO:** Component tests for the card buttons and flyout; remaining store test cases; E2E journeys.
+- **Skills used:** /test-ideas
+
+## 2026-12-25 — CardButtonBar component tests
+
+- **Did:** Student wrote Vitest + RTL tests for `CardButtonBar` with the real store: add / increase / decrease / remove flow with the live status, isolation between cards, quantity restored from `localStorage`, focus returning to the main button after "Remove" and after "Decrease" at quantity 1.
+- **Options considered:** Real store vs mocked store; testing behaviour by role and accessible name vs implementation details (classes, structure). Reading: React Testing Library docs in `docs/README.md`.
+- **Decision & justification:** The real store is used and elements are found by role and name, following the earlier choice to test user-visible behaviour. Justification in the student's words still owed.
+- **Concepts explained:** Executed code vs verified behaviour; implicit `status` role of `<output>`.
+- **TODO:** Assert that the first card changes in the isolation test; flyout and header badge tests; remaining store cases; E2E journeys; re-run `pnpm coverage`.
+- **Skills used:** /test-ideas
+
+## 2026-12-25 — CartFlyout component tests
+
+- **Did:** Student wrote Vitest + RTL tests for `CartFlyout` with the real store: empty message, rows with per-line prices, items count and total, live update after a store action, unknown saved product ignored.
+- **Options considered:** Real store vs mocked store; querying hidden popover content with `hidden: true`. Reading: React Testing Library docs in `docs/README.md`.
+- **Decision & justification:** Real store, queries by role, expected values computed from catalog prices, following the earlier choice to test behaviour. Justification in the student's words still owed.
+- **Concepts explained:** Accessibility-tree queries for closed popover content; `act` for store updates outside user events.
+- **TODO:** Strengthen the live-update test; remove-item case; header badge test; re-run `pnpm coverage`; E2E journeys (add, change quantity, reload persistence, theme toggle, flyout opening).
+- **Skills used:** /test-ideas
