@@ -148,3 +148,20 @@
 - **Concepts explained:** Accessibility-tree queries for closed popover content; `act` for store updates outside user events.
 - **TODO:** Strengthen the live-update test; remove-item case; header badge test; re-run `pnpm coverage`; E2E journeys (add, change quantity, reload persistence, theme toggle, flyout opening).
 - **Skills used:** /test-ideas
+
+## 2026-12-27 — E2E tests (Playwright)
+
+- **Did:** Student wrote Playwright specs: add a product, change quantity, remove a product, total in the cart summary (opened via the header button), cart persistence after reload, theme toggle and its persistence after reload.
+- **Options considered:** Scope of journeys; whether to stub the network (no external API in this app, so nothing to stub); organisation with shared helpers and `beforeEach` rather than page objects. Reading: Playwright docs in `docs/README.md`.
+- **Decision & justification:** Journeys follow the task text. The "persists across navigation" journey is not written: a curator confirmed that for a one-page app this requirement is not applicable, and persistence is covered by the reload specs. Justification for the structure in the student's words still owed.
+- **Concepts explained:** Per-test browser context isolation; role-based locators.
+- **TODO:** Pin `colorScheme` in the theme spec; run `pnpm e2e`; remove `example.spec.ts`; Context vs store rationale (Feature 6); deployment and asset paths; header badge test; re-run `pnpm coverage`.
+- **Skills used:** /e2e-review
+
+## 2026-12-27 — Context vs store rationale (Feature 6)
+
+- **Did:** Wrote the written rationale for keeping the theme in Context and the cart in a Zustand store.
+- **Options considered:** Context vs a global store for each piece of state. Criteria: how often the value changes, how many components read it, and whether consumers need only a part of it (selective subscription). Reading: `docs/context-api.md`.
+- **Decision & justification:** The theme is in Context and the cart is in a Zustand store because their usage differs. Theme: changes rarely and is read by many components; Context fits distributing such a value through the tree, and extra re-renders on a theme change are not critical. Cart: changes often (add, remove, change quantity) and is read by different components that need different parts of the state. Context has no selective subscription: when the context value changes, its consumers re-render even if the part they need has not changed. Zustand lets a component subscribe only to the data or selector it needs, avoiding extra re-renders.
+- **Concepts explained:** Selective subscription; why Context re-renders all consumers.
+- **TODO:** Pin `colorScheme` in the theme E2E spec; run `pnpm e2e`; remove `e2e/example.spec.ts`; deployment, `base` and asset paths (`/card1.png`); optional header badge test.
