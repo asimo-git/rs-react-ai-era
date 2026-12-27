@@ -1,3 +1,8 @@
+import { CartFlyout } from './components/CartFlyout';
+import Header from './components/Header';
+import { ProductCard } from './components/ProductCard';
+import { products } from './data';
+
 /**
  * Placeholder starting point.
  *
@@ -8,13 +13,14 @@
  */
 export function App() {
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <>
+      <Header />
+      <main className="w-full flex justify-evenly gap-5 flex-wrap p-5">
+        {products.map((product) => (
+          <ProductCard key={product.id} productInfo={product} />
+        ))}
+      </main>
+      <CartFlyout id="cart-flyout" />
+    </>
   );
 }
